@@ -1,0 +1,106 @@
+<main class="page">
+  <header class="head">
+    <h1>Évolution du chiffre d’affaires</h1>
+    <p class="sub">Programme d’accompagnement · montants en TND</p>
+  </header>
+
+  @if (loading()) {
+    <p role="status" class="state">Chargement…</p>
+  }
+
+  @if (error(); as message) {
+    <p role="alert" class="state state-error">{{ message }}</p>
+  }
+
+  @if (report(); as r) {
+    <section class="group" aria-labelledby="group-title">
+      <h2 id="group-title">Ensemble du groupe</h2>
+      <p class="group-value" [class]="'group-value ' + groupTone(r.group.evolutionPercent)">
+        {{ percent(r.group.evolutionPercent) }}
+      </p>
+      <p class="group-detail">
+        Départ {{ amount(r.group.totalStart) }} → Fin {{ amount(r.group.totalEnd) }} TND
+      </p>
+      <p class="group-detail">
+        Calculé sur : {{ r.group.includedIds.join(', ') }}
+        @if (r.group.excludedIds.length) {
+          <br>Exclu (données manquantes) : {{ r.group.excludedIds.join(', ') }}
+        }
+      </p>
+      @if (r.group.atypicalIds.length) {
+        <p class="group-detail group-alt">
+          Sans la valeur atypique ({{ r.group.atypicalIds.join(', ') }}) :
+          <strong>{{ percent(r.group.evolutionPercentWithoutAtypical) }}</strong>
+        </p>
+      }
+    </section>
+
+    <!-- Affichage mobile : une carte par entrepreneur -->
+    <ul class="cards" aria-label="Liste des entrepreneurs">
+      @for (e of r.entrepreneurs; track e.id) {
+        <li class="card">
+          <div class="card-top">
+            <h2>{{ e.id }}</h2>
+            <span [class]="'badge ' + tone(e)">{{ badge(e) }}</span>
+          </div>
+
+          <dl class="values">
+            <div><dt>Départ</dt><dd>{{ amount(e.start) }}</dd></div>
+            <div><dt>Mi-parcours</dt><dd>{{ amount(e.mid) }}</dd></div>
+            <div><dt>Fin</dt><dd>{{ amount(e.end) }}</dd></div>
+          </dl>
+
+          @if (e.status === 'START_ZERO' && e.evolutionAbsolute !== null) {
+            <p class="note">Écart : +{{ amount(e.evolutionAbsolute) }} TND</p>
+          }
+
+          @if (e.warnings.length) {
+            <ul class="warns">
+              @for (w of e.warnings; track w) {
+                <li>{{ w }}</li>
+              }
+            </ul>
+          }
+        </li>
+      }
+    </ul>
+
+    <!-- Affichage large : tableau -->
+    <div class="table-wrap">
+      <table>
+        <caption class="sr-only">Chiffre d’affaires par entrepreneur (TND)</caption>
+        <thead>
+          <tr>
+            <th scope="col">Entrepreneur</th>
+            <th scope="col" class="num">Départ</th>
+            <th scope="col" class="num">Mi-parcours</th>
+            <th scope="col" class="num">Fin</th>
+            <th scope="col" class="num">Évolution</th>
+            <th scope="col">Remarques</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (e of r.entrepreneurs; track e.id) {
+            <tr>
+              <th scope="row">{{ e.id }}</th>
+              <td class="num">{{ amount(e.start) }}</td>
+              <td class="num">{{ amount(e.mid) }}</td>
+              <td class="num">{{ amount(e.end) }}</td>
+              <td class="num"><span [class]="'badge ' + tone(e)">{{ badge(e) }}</span></td>
+              <td>
+                @for (w of e.warnings; track w) {
+                  <p class="cell-warn">{{ w }}</p>
+                }
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <p class="legend">
+      Évolution = (fin − départ) ÷ départ. « n/d » : non calculable (donnée manquante ou départ à 0).
+      Alerte « atypique » à partir de {{ r.atypicalThresholdPercent }} %.
+    </p>
+  }
+</main>

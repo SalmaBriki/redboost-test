@@ -1,0 +1,8 @@
+[
+  { "id": "E1", "start": 1200, "mid": 1800, "end": 2600 },
+  { "id": "E2", "start": 800,  "mid": 800,  "end": null },
+  { "id": "E3", "start": 0,    "mid": 500,  "end": 1500 },
+  { "id": "E4", "start": 3000, "mid": null, "end": 3600 },
+  { "id": "E5", "start": 500,  "mid": 450,  "end": 400 },
+  { "id": "E6", "start": 1000, "mid": 1500, "end": 15000 }
+]
