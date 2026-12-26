@@ -72,10 +72,9 @@ J'ai choisi la méthode des sommes plutôt que la moyenne des pourcentages indiv
 
 ## Utilisation de l'IA
 
-- J'ai réalisé l'application à partir d'un projet vide, créé et organisé ses fichiers, et développé le backend Spring Boot (Java 17) ainsi que le frontend Angular 18.
-- Le backend lit les données des six entrepreneurs depuis un fichier JSON et les expose via l'API `GET /api/entrepreneurs`.
-- J'ai implémenté les calculs des évolutions individuelles et du groupe, ainsi que la gestion des données manquantes, des départs à zéro et des valeurs atypiques.
-- Le frontend récupère les résultats de l'API et les affiche sous forme de cartes sur mobile et de tableau sur les écrans plus larges, avec les remarques et les états de chargement ou d'erreur.
-- J'ai écrit les tests automatisés du backend : tests des calculs et test de l'API. Il n'y a pas de tests automatisés côté Angular.
-- J'ai géré le projet et ses versions avec Git.
-- J'ai utilisé Claude (Anthropic) uniquement comme aide pour certaines fonctions de code ; la création et l'organisation du projet, son intégration et les tests ont été réalisés par moi-même.
+- J'ai réalisé l'application à partir d'un projet vide : création du projet, organisation des dossiers et gestion des versions avec Git.
+- Claude (Anthropic) a assisté à la génération du contenu des fichiers et à l'écriture du code du backend Spring Boot, du frontend Angular et des tests.
+- J'ai intégré les différentes parties du projet, vérifié son fonctionnement global et organisé les fichiers produits.
+- J'ai ajouté les tests automatisés du backend avec l'aide de Claude : tests des calculs et test de l'API.
+- Le backend lit les données des six entrepreneurs depuis un fichier JSON et expose l'API `GET /api/entrepreneurs`.
+- Le frontend affiche les résultats sous forme de cartes sur mobile et de tableau sur les écrans plus larges, avec les remarques et les états de chargement ou d'erreur.
